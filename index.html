@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحلیل Open Interest بازار</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 تحلیل Open Interest کل بازار</h1>
+            <p class="subtitle">تحلیل جریان پول هوشمند </p>
+        </header>
+        <section class="stats-container">
+            <!-- OI خرید -->
+            <div class="stat-box" data-tooltip="میانگین وزنی وضعیت خرید حقیقی‌ها و حقوقی‌ها بر اساس حجم معاملات">
+                <h3>OI خرید</h3>
+                <p id="buyOI" class="stat-value">...</p>
+                <p id="buyChange" class="stat-change">...</p>
+            </div>
+
+            <!-- OI فروش -->
+            <div class="stat-box" data-tooltip="میانگین وزنی وضعیت فروش فعالین بازار بر اساس حجم ۷ روزه">
+                <h3>OI فروش</h3>
+                <p id="sellOI" class="stat-value">...</p>
+                <p id="sellChange" class="stat-change">...</p>
+            </div>
+
+            <!-- خالص OI -->
+            <div class="stat-box" data-tooltip="خالص جریان ورود و خروج پول حقیقی به بازار؛ مثبت یعنی ورود، منفی یعنی خروج">
+                <h3>خالص OI</h3>
+                <p id="netOI" class="stat-value">...</p>
+                <p id="netChange" class="stat-change">...</p>
+            </div>
+
+            <!-- روند کلی -->
+            <div class="stat-box" data-tooltip="جهت کلی روند بازار بر اساس میانگین متحرک خالص OI در کل روزهای قابل نمایش">
+                <h3>روند کلی بازار</h3>
+                <p id="trend" class="stat-value">...</p>
+                <p id="trendInfo" class="stat-info">بر اساس 0 روز</p>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <canvas id="oiChart"></canvas>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
